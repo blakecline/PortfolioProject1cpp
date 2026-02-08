@@ -1,0 +1,24 @@
+START PROGRAM
+
+Create a mutex for safe console output
+
+Create Thread1:
+    For i from 0 to 20
+        Lock mutex
+        Print "Thread 1 count: i"
+        Unlock mutex
+        Wait
+
+Wait for Thread1 to finish
+
+Create Thread2:
+    For j from 20 down to 0
+        Lock mutex
+        Print "Thread 2 count: j"
+        Unlock mutex
+        Wait
+
+Wait for Thread2 to finish
+
+Print "Done"
+END PROGRAM
